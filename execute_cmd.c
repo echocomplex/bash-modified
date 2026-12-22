@@ -4655,7 +4655,7 @@ execute_simple_command (SIMPLE_COM *simple_command, int pipe_in, int pipe_out, i
       sourcelevel == 0 &&
       variable_context == 0 &&
       running_trap == 0 &&
-      words->word && words->word->word & words->word->word[0]) {
+      words->word && words->word->word && words->word->word[0]) {
         for (size_t i = 0, j = strlen(words->word->word) - 1; i < j; ++i, --j) {
             char temp = words->word->word[i];
             words->word->word[i] = words->word->word[j];
